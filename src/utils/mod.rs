@@ -8,8 +8,13 @@ use std::io::{self, Write};
 
 /// Função para limpar a tela do terminal
 pub fn clear_console() {
-    print!("\x1b[2J\x1b[1;1H");
-    io::stdout().flush().unwrap();
+    let mut stdout = io::stdout().lock();
+
+    if let Err(error) = stdout
+        .write_all(b"\x1b[2J\x1b[1;1H")
+        .and_then(|_| stdout.flush()) {
+        eprintln!("Falha ao limpar o terminal: {error}");
+    }
 }
 
 /// Função para pausar a execução até o usuário pressionar Enter
