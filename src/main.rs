@@ -76,13 +76,27 @@ fn main() {
         println!("-------------------------------------------");
 
         // Solicitar a escolha do usuário
-        print!("Escolha uma opção: ");
-        io::stdout().flush().unwrap(); // Forçar o flush para garantir que a mensagem apareça
+        let output = {
+            let mut stdout = io::stdout().lock();
+
+            write!(stdout, "Escolha uma opção: ").and_then(|_| stdout.flush())
+        };
+
+        if let Err(error) = output {
+            eprintln!("Falha ao exibir o menu: {error}");
+            break;
+        }
 
         let mut choice = String::new();
-        io::stdin()
-            .read_line(&mut choice)
-            .expect("Falha ao ler a entrada");
+
+        match io::stdin().read_line(&mut choice) {
+            Ok(0) => break,
+            Ok(_) => {}
+            Err(error) => {
+                eprintln!("Falha ao ler a entrada: {error}");
+                break;
+            }
+        }
         let choice: i32 = match choice.trim().parse() {
             Ok(num) => num,
             Err(_) => {
