@@ -56,7 +56,7 @@ pub fn hex_to_bigint(hex: &str) -> Result<BigUint, String> {
     }
 
     // Verifica se a string contém apenas caracteres hexadecimais
-    if hex.chars().all(|c| c.is_digit(16)) {
+    if hex.chars().all(|c| c.is_ascii_hexdigit()) {
         match BigUint::parse_bytes(hex.as_bytes(), 16) {
             Some(value) => Ok(value),
             None => Err("Erro na conversão do valor hexadecimal para BigInt.".to_string()),

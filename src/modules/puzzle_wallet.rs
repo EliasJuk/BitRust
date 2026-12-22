@@ -3,9 +3,7 @@
 use crate::data::ranges;
 use crate::modules::address_generate::address_generate;
 use crate::modules::private_to_public_key;
-use crate::utils::utils::{
-    calcular_combinacoes, clear_console, pause_until_enter, salvar_resultado,
-};
+use crate::utils::{calcular_combinacoes, clear_console, pause_until_enter, salvar_resultado};
 use colored::*;
 use num_bigint::BigUint;
 use rand::RngCore;
@@ -71,8 +69,8 @@ pub fn puzzle_wallet() {
                 // TODO: CRIAR FUNÇÃO PARA SEQUENCIAL
                 println!("ESSA OPÇÃO AINDA NÃO ESTA DISPONIVEL.");
             } else if escolha == "A" || escolha == "a" || escolha == "2" {
-                let mut target_address = desafio.4.to_string();
-                gerar_combinacoes_random(desafio.1, desafio.2, &mut target_address);
+                let target_address = desafio.4.to_string();
+                gerar_combinacoes_random(desafio.1, desafio.2, &target_address);
             } else if escolha == "T" || escolha == "t" || escolha == "3" {
                 print!("Quantas threads você gostaria de usar? ");
                 io::stdout().flush().expect("Falha ao exibir a mensagem");
@@ -92,11 +90,11 @@ pub fn puzzle_wallet() {
                     }
                 };
 
-                let mut target_address = desafio.4.to_string();
+                let target_address = desafio.4.to_string();
                 gerar_combinacoes_random_threads(
                     desafio.1,
                     desafio.2,
-                    &mut target_address,
+                    &target_address,
                     num_threads,
                 );
             } else {

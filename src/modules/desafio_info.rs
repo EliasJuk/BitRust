@@ -1,9 +1,7 @@
 // src/modules/desafio_info.rs
 
 use crate::data::ranges;
-use crate::utils::utils::calcular_combinacoes;
-use crate::utils::utils::clear_console;
-use crate::utils::utils::pause_until_enter;
+use crate::utils::{calcular_combinacoes, clear_console, pause_until_enter};
 use std::io;
 use std::io::Write;
 

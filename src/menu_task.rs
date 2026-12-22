@@ -1,7 +1,7 @@
 // src/menu_task.rs
 
 use crate::modules::{address_generate, private_to_public_key, puzzle_wallet, wif_generate};
-use crate::utils::utils;
+use crate::utils;
 
 use colored::*;
 use std::io;

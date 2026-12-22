@@ -4,9 +4,7 @@ use colored::*;
 use std::io;
 use std::io::Write;
 
-mod utils {
-    pub mod utils;
-}
+mod utils;
 
 mod modules {
     pub mod address_generate;
@@ -25,7 +23,7 @@ mod menu_task;
 fn main() {
     loop {
         // Limpar a tela e exibir o menu
-        utils::utils::clear_console();
+        utils::clear_console();
 
         println!(
             "{}",
@@ -99,7 +97,7 @@ fn main() {
             2 => menu_task::generate_public_key(),
             3 => menu_task::generate_address(),
             4 => menu_task::puzzle_wallet_challenge(),
-            5 => println!(""),
+            5 => println!(),
             7 => modules::desafio_info::desafio_info(),
             9 => menu_task::donate(),
             0 => {

@@ -21,7 +21,7 @@ pub fn key_to_wif(private_key_hex: &str) -> Result<String, String> {
     // Faz o hash duplo SHA-256 para gerar o checksum
     let checksum = {
         let hash1 = Sha256::digest(&extended_key);
-        let hash2 = Sha256::digest(&hash1);
+        let hash2 = Sha256::digest(hash1);
         hash2[0..4].to_vec()
     };
 
