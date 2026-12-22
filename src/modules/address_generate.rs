@@ -2,8 +2,8 @@
 
 use base58::ToBase58;
 use hex::decode;
-use ripemd160::{Digest as RipemdDigest, Ripemd160};
-use sha2::{Digest as ShaDigest, Sha256};
+use ripemd::Ripemd160;
+use sha2::{Digest, Sha256};
 
 /// Função para gerar o endereço Bitcoin a partir de uma chave pública comprimida
 pub fn address_generate(compressed_public_key: &str) -> Result<String, String> {
