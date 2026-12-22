@@ -38,6 +38,23 @@ pub fn pause_until_enter() {
     }
 }
 
+/// Exibe uma mensagem e lê uma entrada do usuário.
+pub fn read_input(prompt: &str) -> io::Result<Option<String>> {
+    {
+        let mut stdout = io::stdout().lock();
+
+        write!(stdout, "{}", prompt)?;
+        stdout.flush()?;
+    }
+
+    let mut input = String::new();
+
+    match io::stdin().read_line(&mut input)? {
+        0 => Ok(None),
+        _ => Ok(Some(input.trim().to_string())),
+    }
+}
+
 /// Função para calcular o número de combinações entre o StartHash e o EndHash
 pub fn calcular_combinacoes(start_hash: &str, end_hash: &str) -> Result<BigUint, String> {
     // Convertendo as strings hexadecimais para BigInt

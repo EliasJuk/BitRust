@@ -4,8 +4,6 @@ use crate::modules::{address_generate, private_to_public_key, puzzle_wallet, wif
 use crate::utils;
 
 use colored::*;
-use std::io;
-use std::io::Write;
 
 pub fn generate_wif() {
     // Limpar a tela e exibir o menu
@@ -13,14 +11,17 @@ pub fn generate_wif() {
     println!("Example: b3d8c534b0d494ccda1b4dcc47cdc0aa701e39f89c326035f73558e590163dcb");
 
     // Pergunta para o usuário digitar a chave privada em formato hexadecimal
-    print!("\nDigite a chave privada em formato hexadecimal: ");
-    io::stdout().flush().unwrap();
+    let private_key_hex =
+        match utils::read_input("\nDigite a chave privada em formato hexadecimal: ") {
+            Ok(Some(input)) => input,
+            Ok(None) => return,
+            Err(error) => {
+                eprintln!("Falha ao ler a entrada: {error}");
+                return;
+            }
+        };
 
-    let mut private_key_hex = String::new();
-    io::stdin()
-        .read_line(&mut private_key_hex)
-        .expect("Falha ao ler a chave privada");
-    let private_key_hex = private_key_hex.trim(); // Remove espaços ou quebras de linha extras
+    let private_key_hex = private_key_hex.as_str();
 
     // Chama a função para gerar a chave WIF
     match wif_generate::key_to_wif(private_key_hex) {
@@ -40,15 +41,16 @@ pub fn generate_public_key() {
 
     // Pergunta pela chave privada
     println!("Example: c875d4c6b3a2b9db1449be3a3a58d8feadfdf0be49792d7b9e79bde47bafccdb");
-    print!("\nDigite a chave privada: ");
-    io::stdout().flush().unwrap(); // Força o flush para garantir que a mensagem apareça
+    let private_key_hex = match utils::read_input("\nDigite a chave privada: ") {
+        Ok(Some(input)) => input,
+        Ok(None) => return,
+        Err(error) => {
+            eprintln!("Falha ao ler a entrada: {error}");
+            return;
+        }
+    };
 
-    let mut private_key_hex = String::new();
-    io::stdin()
-        .read_line(&mut private_key_hex)
-        .expect("Falha ao ler a chave privada");
-
-    let private_key_hex = private_key_hex.trim();
+    let private_key_hex = private_key_hex.as_str();
 
     // Chama a função para gerar a chave pública comprimida
     match private_to_public_key::private_to_public_key(private_key_hex) {
@@ -76,14 +78,16 @@ pub fn generate_address() {
     println!("Example: 02bf1eed286583fe3f3718678083b0b9946ff6c9efe50efd3a274f326eb97c528f");
 
     // Perguntar pela chave pública comprimida
-    print!("\nDigite a chave pública comprimida: ");
-    io::stdout().flush().expect("Falha ao limpar o buffer");
+    let compressed_public_key = match utils::read_input("\nDigite a chave pública comprimida: ") {
+        Ok(Some(input)) => input,
+        Ok(None) => return,
+        Err(error) => {
+            eprintln!("Falha ao ler a entrada: {error}");
+            return;
+        }
+    };
 
-    let mut compressed_public_key = String::new();
-    io::stdin()
-        .read_line(&mut compressed_public_key)
-        .expect("Falha ao ler a chave pública comprimida");
-    let compressed_public_key = compressed_public_key.trim();
+    let compressed_public_key = compressed_public_key.as_str();
 
     // Chamar a função para gerar o endereço Bitcoin
     match address_generate::address_generate(compressed_public_key) {
