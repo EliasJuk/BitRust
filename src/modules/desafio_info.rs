@@ -1,24 +1,23 @@
 // src/modules/desafio_info.rs
 
 use crate::data::ranges;
-use crate::utils::{calcular_combinacoes, clear_console, pause_until_enter};
-use std::io;
-use std::io::Write;
+use crate::utils::{calcular_combinacoes, clear_console, pause_until_enter, read_input};
 
 pub fn desafio_info() {
     clear_console();
 
     let lista = ranges::get_lista();
 
-    print!("Digite o número do desafio (1-160): ");
-    io::stdout().flush().unwrap();
+    let input = match read_input("Digite o número do desafio (1-160): ") {
+        Ok(Some(input)) => input,
+        Ok(None) => return,
+        Err(error) => {
+            eprintln!("Falha ao ler a entrada: {error}");
+            return;
+        }
+    };
 
-    let mut input = String::new();
-    std::io::stdin()
-        .read_line(&mut input)
-        .expect("Falha ao ler linha");
-
-    let input = input.trim();
+    let input = input.as_str();
 
     match lista.iter().find(|&d| d.0 == input) {
         Some(desafio) => {
