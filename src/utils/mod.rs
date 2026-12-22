@@ -12,20 +12,30 @@ pub fn clear_console() {
 
     if let Err(error) = stdout
         .write_all(b"\x1b[2J\x1b[1;1H")
-        .and_then(|_| stdout.flush()) {
+        .and_then(|_| stdout.flush())
+    {
         eprintln!("Falha ao limpar o terminal: {error}");
     }
 }
 
 /// Função para pausar a execução até o usuário pressionar Enter
 pub fn pause_until_enter() {
-    print!("\nPressione Enter para voltar ao menu... ");
-    io::stdout().flush().expect("Falha ao exibir a mensagem");
+    let output = {
+        let mut stdout = io::stdout().lock();
 
-    let mut _dummy = String::new();
-    io::stdin()
-        .read_line(&mut _dummy)
-        .expect("Falha ao esperar entrada");
+        write!(stdout, "\nPressione Enter para voltar ao menu... ").and_then(|_| stdout.flush())
+    };
+
+    if let Err(error) = output {
+        eprintln!("Falha ao exibir a mensagem: {error}");
+        return;
+    }
+
+    let mut input = String::new();
+
+    if let Err(error) = io::stdin().read_line(&mut input) {
+        eprintln!("Falha ao ler a entrada: {error}");
+    }
 }
 
 /// Função para calcular o número de combinações entre o StartHash e o EndHash
