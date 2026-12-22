@@ -164,4 +164,34 @@ mod tests {
     fn rejects_negative_input() {
         assert!(hex_to_bigint("-1").is_err());
     }
+
+    #[test]
+    fn parses_single_hex_digit() {
+        assert_eq!(hex_to_bigint("a").unwrap(), BigUint::from(10u32));
+    }
+
+    #[test]
+    fn accepts_leading_zeros() {
+        assert_eq!(hex_to_bigint("000f").unwrap(), BigUint::from(15u32));
+    }
+
+    #[test]
+    fn rejects_whitespace_only() {
+        assert!(hex_to_bigint("   ").is_err());
+    }
+
+    #[test]
+    fn rejects_hex_prefix() {
+        assert!(hex_to_bigint("0xff").is_err());
+    }
+
+    #[test]
+    fn rejects_internal_whitespace() {
+        assert!(hex_to_bigint("ff ff").is_err());
+    }
+
+    #[test]
+    fn rejects_uppercase_null() {
+        assert!(hex_to_bigint("NULL").is_err());
+    }
 }
