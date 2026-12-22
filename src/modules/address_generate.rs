@@ -55,3 +55,48 @@ fn ripemd160(data: &[u8]) -> Result<Vec<u8>, String> {
     hasher.update(data);
     Ok(hasher.finalize().to_vec())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn sha256_empty_input() {
+        let result = sha256(b"").unwrap();
+
+        assert_eq!(
+            hex::encode(result),
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        );
+    }
+
+    #[test]
+    fn sha256_abc() {
+        let result = sha256(b"abc").unwrap();
+
+        assert_eq!(
+            hex::encode(result),
+            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        );
+    }
+
+    #[test]
+    fn ripemd160_empty_input() {
+        let result = ripemd160(b"").unwrap();
+
+        assert_eq!(
+            hex::encode(result),
+            "9c1185a5c5e9fc54612808977ee8f548b2258d31"
+        );
+    }
+
+    #[test]
+    fn ripemd160_abc() {
+        let result = ripemd160(b"abc").unwrap();
+
+        assert_eq!(
+            hex::encode(result),
+            "8eb208f7e05d987a9b044a8e98c6b087f15a0bfc"
+        );
+    }
+}
