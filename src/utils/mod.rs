@@ -82,7 +82,7 @@ pub fn hex_to_bigint(hex: &str) -> Result<BigUint, String> {
 }
 
 /// Função para salvar o resultado no arquivo resultado.txt
-pub fn salvar_resultado(endereco: &str, chave_privada: &str) {
+pub fn salvar_resultado(endereco: &str, _chave_privada: &str) {
     // Obtem o diretório do executável
     let exe_dir = env::current_exe()
         .expect("Falha ao obter o diretório do executável")
@@ -101,12 +101,7 @@ pub fn salvar_resultado(endereco: &str, chave_privada: &str) {
         .expect("Não foi possível abrir o arquivo");
 
     // Escreve no arquivo
-    writeln!(
-        file,
-        "Endereço encontrado: {}, Chave Privada: {}",
-        endereco, chave_privada
-    )
-    .expect("Falha ao escrever no arquivo");
+    writeln!(file, "Endereço encontrado: {}", endereco).expect("Falha ao escrever no arquivo");
 }
 
 #[cfg(test)]
