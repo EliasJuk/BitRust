@@ -1,4 +1,4 @@
-// src/utils/utils.rs
+// src/utils/mod.rs
 
 use num_bigint::BigUint;
 use num_traits::One;
@@ -92,4 +92,49 @@ pub fn salvar_resultado(endereco: &str, chave_privada: &str) {
         endereco, chave_privada
     )
     .expect("Falha ao escrever no arquivo");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_zero() {
+        assert_eq!(hex_to_bigint("0").unwrap(), BigUint::from(0u32));
+    }
+
+    #[test]
+    fn parses_valid_hex() {
+        assert_eq!(hex_to_bigint("ff").unwrap(), BigUint::from(255u32));
+    }
+
+    #[test]
+    fn accepts_uppercase_hex() {
+        assert_eq!(hex_to_bigint("FF").unwrap(), BigUint::from(255u32));
+    }
+
+    #[test]
+    fn accepts_surrounding_whitespace() {
+        assert_eq!(hex_to_bigint("  ff  ").unwrap(), BigUint::from(255u32));
+    }
+
+    #[test]
+    fn rejects_empty_input() {
+        assert!(hex_to_bigint("").is_err());
+    }
+
+    #[test]
+    fn rejects_null_input() {
+        assert!(hex_to_bigint("null").is_err());
+    }
+
+    #[test]
+    fn rejects_invalid_hex() {
+        assert!(hex_to_bigint("xyz").is_err());
+    }
+
+    #[test]
+    fn rejects_negative_input() {
+        assert!(hex_to_bigint("-1").is_err());
+    }
 }
